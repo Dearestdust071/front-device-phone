@@ -18,8 +18,19 @@ export default function RootLayout() {
   },
   })
 
-const [text, onChangeText] = React.useState('Useless Text');
-  const [number, onChangeNumber] = React.useState('');
+const [servicio, onChangeText] = React.useState('Useless Text');
+  const [paciente, onChangeNumber] = React.useState('');
+
+  const [informacion, setInfo] = React.useState<string[]>([]);
+
+
+  const guardarInfo = () => {
+    const nuevaEntrada = `${paciente} va a ${servicio}` 
+    setInfo(informacion => [...informacion, nuevaEntrada])
+    console.log(informacion);
+    
+  }
+  
 
   const funcionNueva = () => {
     console.log("Diste click en la consola amigo")
@@ -35,7 +46,7 @@ const [text, onChangeText] = React.useState('Useless Text');
         <TextInput
           style={styles.input}
           onChangeText={onChangeText}
-          value={text}
+          value={servicio}
           placeholder="Radiografias"
         />
 
@@ -44,12 +55,16 @@ const [text, onChangeText] = React.useState('Useless Text');
         <TextInput
           style={styles.input}
           onChangeText={onChangeNumber}
-          value={number}
+          value={paciente}
           placeholder="Pepe el grillo"
         />
 
 
-        <Pressable onPress={funcionNueva}>
+        <Text>
+
+        </Text>
+
+        <Pressable onPress={guardarInfo}>
           <Text>Nueva Cita</Text>
         </Pressable>
 
