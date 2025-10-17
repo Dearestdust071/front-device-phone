@@ -31,7 +31,6 @@ const [servicio, onChangeText] = React.useState('Useless Text');
     
   }
   
-
   const funcionNueva = () => {
     console.log("Diste click en la consola amigo")
   }  
